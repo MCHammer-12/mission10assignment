@@ -1,0 +1,10 @@
+# .NET
+BowlingApi/bin/
+BowlingApi/obj/
+
+# Node
+bowling-client/node_modules/
+bowling-client/dist/
+
+# Misc
+.DS_Store
