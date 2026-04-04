@@ -1,16 +1,29 @@
 import { useEffect, useState } from 'react';
 
+// Interface defining the shape of bowler data from the API
+interface Bowler {
+  bowlerFirstName: string;
+  bowlerMiddleInit: string;
+  bowlerLastName: string;
+  teamName: string;
+  bowlerAddress: string;
+  bowlerCity: string;
+  bowlerState: string;
+  bowlerZip: string;
+  bowlerPhoneNumber: string;
+}
+
 function BowlerTable() {
-  const [bowlers, setBowlers] = useState([]);
+  const [bowlers, setBowlers] = useState<Bowler[]>([]);
 
   useEffect(() => {
     fetch('http://localhost:5252/api/bowlers')
-      .then(res => res.json())
-      .then(data => setBowlers(data));
+      .then((res) => res.json())
+      .then((data: Bowler[]) => setBowlers(data));
   }, []);
 
   return (
-    <table border="1" cellPadding="8">
+    <table border={1} cellPadding={8}>
       <thead>
         <tr>
           <th>Name</th>

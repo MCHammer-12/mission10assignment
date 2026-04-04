@@ -1,7 +1,9 @@
 using Microsoft.Data.Sqlite;
+using BowlingApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configure CORS to allow requests from the Vite dev server
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -14,6 +16,7 @@ var app = builder.Build();
 
 app.UseCors();
 
+// GET /api/bowlers - Returns bowlers from the Marlins and Sharks teams
 app.MapGet("/api/bowlers", () =>
 {
     var dbPath = Path.Combine(AppContext.BaseDirectory, "BowlingLeague.sqlite");
@@ -52,15 +55,3 @@ app.MapGet("/api/bowlers", () =>
 });
 
 app.Run();
-
-record Bowler(
-    string BowlerFirstName,
-    string BowlerMiddleInit,
-    string BowlerLastName,
-    string TeamName,
-    string BowlerAddress,
-    string BowlerCity,
-    string BowlerState,
-    string BowlerZip,
-    string BowlerPhoneNumber
-);
